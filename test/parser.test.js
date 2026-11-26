@@ -105,6 +105,20 @@ test('parseBibTeX handles preprints and arXiv identifiers', () => {
   assert.equal(pubs[0].eprint, '2306.15584');
 });
 
+test('parseBibTeX keeps an explicit type over an arXiv eprint', () => {
+  const pubs = parseBibTeX(`
+    @techreport{report2026,
+      title = {Competition Summary},
+      author = {Doe, John},
+      year = {2026},
+      eprint = {2611.24114},
+      archivePrefix = {arXiv}
+    }
+  `);
+  assert.equal(pubs[0].type, 'techreport');
+  assert.equal(pubs[0].eprint, '2611.24114');
+});
+
 test('parseBibTeX handles full realistic multi-entry corpus', () => {
   const bib = `
     @string{tse = {IEEE Transactions on Software Engineering}}

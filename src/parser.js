@@ -200,12 +200,12 @@ export function formatAuthors(authorString) {
 
 const KEYWORD_TYPES = { tool: 'tool', benchmark: 'tool', news: 'news' };
 
+// An arXiv venue marks a preprint; otherwise an explicit BibTeX type (e.g. @techreport) wins
+// over an eprint field, which only marks untyped (@misc) entries as preprints.
 function classify(rawType, venue, fields) {
-  const isPreprint = /arxiv|preprint/i.test(venue) ||
-    /arxiv/i.test(fields.archiveprefix || '') ||
-    Boolean(fields.eprint);
-  if (isPreprint) return 'preprint';
+  if (/arxiv|preprint/i.test(venue)) return 'preprint';
   if (Object.hasOwn(BIBTEX_TYPES, rawType)) return BIBTEX_TYPES[rawType];
+  if (/arxiv/i.test(fields.archiveprefix || '') || fields.eprint) return 'preprint';
 
   const keywords = (fields.keywords || '').toLowerCase().split(',').map(k => k.trim());
   const match = keywords.find(k => Object.hasOwn(KEYWORD_TYPES, k));
