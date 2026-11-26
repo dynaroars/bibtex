@@ -3,6 +3,7 @@ import { renderPublications, updateStats, escapeHtml } from './renderer.js';
 
 const DEFAULT_BIB_URL = new URL('./bib/roars.bib', window.location.href).href;
 const GROUPERS = { default: groupByDefault, year: groupByYear, type: groupByType };
+const DEFAULT_GROUP = 'year';
 
 const $ = (id) => document.getElementById(id);
 const sourceForm = $('sourceForm');
@@ -42,7 +43,7 @@ function writeUrlState() {
 
   if (bibUrl && bibUrl !== DEFAULT_BIB_URL) params.set('bib', bibUrl);
   if (query) params.set('q', query);
-  if (groupSelect.value !== 'default') params.set('group', groupSelect.value);
+  if (groupSelect.value !== DEFAULT_GROUP) params.set('group', groupSelect.value);
   if (!excludePreprints.checked) params.set('exclude_preprints', 'false');
 
   const search = params.size ? `?${params}` : '';

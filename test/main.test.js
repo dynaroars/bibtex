@@ -15,7 +15,7 @@ test('loading uses valid URL state and the most recently selected source', async
     if (!elements.has(id)) elements.set(id, new Element());
     return elements.get(id);
   };
-  getElementById('groupSelect').value = 'default';
+  getElementById('groupSelect').value = 'year';
   const window = new EventTarget();
   window.location = {
     href: 'http://192.168.4.36:5174/?group=constructor#section-1',
@@ -42,7 +42,7 @@ test('loading uses valid URL state and the most recently selected source', async
   };
   await import('../src/main.js');
   assert.equal(requests[0].url, 'http://192.168.4.36:5174/bib/roars.bib');
-  assert.equal(getElementById('groupSelect').value, 'default');
+  assert.equal(getElementById('groupSelect').value, 'year');
   assert.ok(stateUrl.endsWith('#section-1'));
 
   submit('http://localhost:8000/test.bib');

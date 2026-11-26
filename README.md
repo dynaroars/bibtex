@@ -8,7 +8,7 @@ A fast, minimal, zero-dependency viewer and search tool for academic BibTeX publ
 
 - **BibTeX Loading** — Load from any `.bib` URL or upload / drag-and-drop a `.bib` file
 - **Instant Search** — Live filtering by title, author, venue, year, or `#tag`
-- **Flexible Grouping** — Group publications by Default order, Year, or Publication Type
+- **Flexible Grouping** — Group publications by Year (default), Publication Type, or Default order
 - **Preprint Filter** — One-click toggle to hide preprints and arXiv drafts
 - **Minimalist Design** — Clean typography, automatic dark/light theme, and back-to-top navigation
 - **Search Engine Friendly** — Full SEO metadata, Open Graph previews, and Schema.org structured data
